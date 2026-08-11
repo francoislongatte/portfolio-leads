@@ -1,0 +1,42 @@
+<div class="flex min-h-dvh items-center justify-center p-6">
+  <form
+    class="flex w-full max-w-sm flex-col gap-4"
+    (ngSubmit)="submit()"
+  >
+    <h1 class="text-2xl font-semibold">Connexion</h1>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="email" class="text-sm font-medium">Email</label>
+      <input
+        hlmInput
+        id="email"
+        type="email"
+        required
+        [ngModel]="email()"
+        (ngModelChange)="email.set($event)"
+        name="email"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label for="password" class="text-sm font-medium">Mot de passe</label>
+      <input
+        hlmInput
+        id="password"
+        type="password"
+        required
+        [ngModel]="password()"
+        (ngModelChange)="password.set($event)"
+        name="password"
+      />
+    </div>
+
+    @if (error()) {
+      <p class="text-sm text-destructive">{{ error() }}</p>
+    }
+
+    <button hlmBtn type="submit" [disabled]="loading()">
+      {{ loading() ? 'Connexion...' : 'Se connecter' }}
+    </button>
+  </form>
+</div>

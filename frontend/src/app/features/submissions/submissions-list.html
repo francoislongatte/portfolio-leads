@@ -1,0 +1,85 @@
+<div class="p-6">
+  <div class="mb-4 flex items-center justify-between">
+    <h1 class="text-2xl font-semibold">Leads</h1>
+    <button hlmBtn variant="ghost" size="sm" (click)="authService.logout()">Déconnexion</button>
+  </div>
+
+  <div class="mb-4 flex w-full flex-wrap items-center gap-3">
+    <input
+      hlmInput
+      type="text"
+      placeholder="Rechercher par nom, téléphone ou email..."
+      class="flex-1"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+
+    <div class="flex gap-1">
+      <button
+        hlmBtn
+        size="sm"
+        [variant]="statusFilter() === 'all' ? 'default' : 'outline'"
+        (click)="setStatusFilter('all')"
+      >
+        Tous
+      </button>
+      <button
+        hlmBtn
+        size="sm"
+        [variant]="statusFilter() === 'pending' ? 'default' : 'outline'"
+        (click)="setStatusFilter('pending')"
+      >
+        À contacter
+      </button>
+      <button
+        hlmBtn
+        size="sm"
+        [variant]="statusFilter() === 'contacted' ? 'default' : 'outline'"
+        (click)="setStatusFilter('contacted')"
+      >
+        Contacté
+      </button>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="text-muted-foreground">Chargement...</p>
+  } @else if (filteredSubmissions().length === 0) {
+    <p class="text-muted-foreground">Aucun lead ne correspond aux filtres.</p>
+  } @else {
+    <div hlmTableContainer>
+      <table hlmTable>
+        <thead hlmTHead>
+          <tr hlmTr>
+            <th hlmTh>Nom</th>
+            <th hlmTh>Téléphone</th>
+            <th hlmTh>Email</th>
+            <th hlmTh>Description</th>
+            <th hlmTh>Statut</th>
+            <th hlmTh></th>
+          </tr>
+        </thead>
+        <tbody hlmTBody>
+          @for (submission of filteredSubmissions(); track submission.id) {
+            <tr hlmTr>
+              <td hlmTd>{{ submission.nom }}</td>
+              <td hlmTd>{{ submission.telephone }}</td>
+              <td hlmTd>{{ submission.email ?? '—' }}</td>
+              <td hlmTd class="max-w-xs whitespace-normal">{{ submission.description ?? '—' }}</td>
+              <td hlmTd>
+                <span hlmBadge [variant]="submission.contacted ? 'default' : 'secondary'">
+                  {{ submission.contacted ? 'Contacté' : 'À contacter' }}
+                </span>
+              </td>
+              <td hlmTd>
+                <button hlmBtn variant="outline" size="sm" (click)="toggleContacted(submission)">
+                  {{ submission.contacted ? 'Marquer à contacter' : 'Marquer contacté' }}
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

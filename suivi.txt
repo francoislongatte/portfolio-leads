@@ -1,0 +1,13 @@
+D'accord, pas de souci. Voici où on en est pour reprendre ensuite :
+
+Fait :
+
+Monorepo git initialisé avec frontend/ (Angular 22 + Tailwind + spartan/ui, thème neutral, bouton généré et testé, build OK) et backend/ (NestJS + Prisma configuré avec le modèle Submission basé sur ta table submissions)
+docker-compose.yml prêt pour un Postgres local de dev
+.env / .env.example en place côté backend
+Reste à faire une fois Docker Desktop relancé :
+
+docker compose up -d à la racine
+npx prisma migrate dev dans backend/ pour créer le schéma en local
+Vérifier que le backend NestJS démarre
+Redémarre tranquillement, on reprend dès que tu es prêt.
