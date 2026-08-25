@@ -10,6 +10,9 @@ services:
       ADMIN_PASSWORD_HASH: ${ADMIN_PASSWORD_HASH}
       JWT_SECRET: ${JWT_SECRET}
       FRONTEND_URL: ${FRONTEND_URL}
+    networks:
+      - default
+      - coolify
 
   frontend:
     build:
@@ -18,3 +21,10 @@ services:
     restart: unless-stopped
     depends_on:
       - backend
+    networks:
+      - default
+      - coolify
+
+networks:
+  coolify:
+    external: true
